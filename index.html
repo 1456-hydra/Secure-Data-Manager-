@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Data Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <h2>[ SECURE ACCESS ]</h2>
+        <input type="password" class="terminal-input" id="masterPassword" placeholder="MASTER PASSWORD">
+        <button class="htb-button" onclick="login()">ACCESS SYSTEM</button>
+        <div class="error-message" id="errorMessage"></div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <button class="htb-button logout-btn" onclick="logout()">LOGOUT</button>
+        
+        <div class="header">
+            <h1>[ SECURE DATA MANAGER ]</h1>
+            <p>Sistema de Gestión de Información Sensible</p>
+        </div>
+
+        <div class="container">
+            <div class="button-grid">
+                <button class="htb-button" onclick="toggleForm('emails')">Correos</button>
+                <button class="htb-button" onclick="toggleForm('phones')">Teléfonos</button>
+                <button class="htb-button" onclick="toggleForm('social')">Redes Sociales</button>
+                <button class="htb-button" onclick="toggleForm('banking')">Bancos</button>
+                <button class="htb-button" onclick="toggleForm('cards')">Tarjetas</button>
+                <button class="htb-button" onclick="toggleForm('documents')">Documentos</button>
+                <button class="htb-button" onclick="toggleForm('names')">Nombres</button>
+                <button class="htb-button" onclick="toggleForm('addresses')">Direcciones</button>
+            </div>
+
+            <!-- Formulario Correos -->
+            <div class="form-container" id="form-emails">
+                <canvas class="matrix-bg" id="matrix-emails"></canvas>
+                <div class="form-content">
+                    <h3>[ CORREOS ELECTRÓNICOS ]</h3>
+                    <div class="form-group">
+                        <label>Correo:</label>
+                        <input type="email" class="terminal-input" id="email-address">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" class="terminal-input" id="email-password">
+                    </div>
+                    <div class="form-group">
+                        <label>Notas:</label>
+                        <textarea class="terminal-input" id="email-notes"></textarea>
+                    </div>
+                    <button class="htb-button" onclick="saveData('emails')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Teléfonos -->
+            <div class="form-container" id="form-phones">
+                <canvas class="matrix-bg" id="matrix-phones"></canvas>
+                <div class="form-content">
+                    <h3>[ NÚMEROS TELEFÓNICOS ]</h3>
+                    <div class="form-group">
+                        <label>Nombre/Descripción:</label>
+                        <input type="text" class="terminal-input" id="phone-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Número:</label>
+                        <input type="tel" class="terminal-input" id="phone-number">
+                    </div>
+                    <button class="htb-button" onclick="saveData('phones')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Redes Sociales -->
+            <div class="form-container" id="form-social">
+                <canvas class="matrix-bg" id="matrix-social"></canvas>
+                <div class="form-content">
+                    <h3>[ REDES SOCIALES ]</h3>
+                    <div class="form-group">
+                        <label>Plataforma:</label>
+                        <input type="text" class="terminal-input" id="social-platform">
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" class="terminal-input" id="social-username">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" class="terminal-input" id="social-password">
+                    </div>
+                    <button class="htb-button" onclick="saveData('social')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Bancos -->
+            <div class="form-container" id="form-banking">
+                <canvas class="matrix-bg" id="matrix-banking"></canvas>
+                <div class="form-content">
+                    <h3>[ CUENTAS BANCARIAS ]</h3>
+                    <div class="form-group">
+                        <label>Banco:</label>
+                        <input type="text" class="terminal-input" id="bank-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Usuario:</label>
+                        <input type="text" class="terminal-input" id="bank-username">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña:</label>
+                        <input type="password" class="terminal-input" id="bank-password">
+                    </div>
+                    <div class="form-group">
+                        <label>Número de cuenta:</label>
+                        <input type="text" class="terminal-input" id="bank-account">
+                    </div>
+                    <button class="htb-button" onclick="saveData('banking')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Tarjetas -->
+            <div class="form-container" id="form-cards">
+                <canvas class="matrix-bg" id="matrix-cards"></canvas>
+                <div class="form-content">
+                    <h3>[ TARJETAS DE CRÉDITO ]</h3>
+                    <div class="form-group">
+                        <label>Nombre de la tarjeta:</label>
+                        <input type="text" class="terminal-input" id="card-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Número:</label>
+                        <input type="text" class="terminal-input" id="card-number">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV:</label>
+                        <input type="text" class="terminal-input" id="card-cvv">
+                    </div>
+                    <div class="form-group">
+                        <label>Vencimiento:</label>
+                        <input type="text" class="terminal-input" id="card-expiry" placeholder="MM/YY">
+                    </div>
+                    <button class="htb-button" onclick="saveData('cards')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Documentos -->
+            <div class="form-container" id="form-documents">
+                <canvas class="matrix-bg" id="matrix-documents"></canvas>
+                <div class="form-content">
+                    <h3>[ DOCUMENTOS DE IDENTIDAD ]</h3>
+                    <div class="form-group">
+                        <label>DUI:</label>
+                        <input type="text" class="terminal-input" id="doc-dui">
+                    </div>
+                    <div class="form-group">
+                        <label>DNI:</label>
+                        <input type="text" class="terminal-input" id="doc-dni">
+                    </div>
+                    <div class="form-group">
+                        <label>NIT:</label>
+                        <input type="text" class="terminal-input" id="doc-nit">
+                    </div>
+                    <button class="htb-button" onclick="saveData('documents')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Nombres -->
+            <div class="form-container" id="form-names">
+                <canvas class="matrix-bg" id="matrix-names"></canvas>
+                <div class="form-content">
+                    <h3>[ NOMBRES Y CONTACTOS ]</h3>
+                    <div class="form-group">
+                        <label>Nombre completo:</label>
+                        <input type="text" class="terminal-input" id="name-full">
+                    </div>
+                    <div class="form-group">
+                        <label>Relación:</label>
+                        <input type="text" class="terminal-input" id="name-relation">
+                    </div>
+                    <div class="form-group">
+                        <label>Notas:</label>
+                        <textarea class="terminal-input" id="name-notes"></textarea>
+                    </div>
+                    <button class="htb-button" onclick="saveData('names')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- Formulario Direcciones -->
+            <div class="form-container" id="form-addresses">
+                <canvas class="matrix-bg" id="matrix-addresses"></canvas>
+                <div class="form-content">
+                    <h3>[ DIRECCIONES ]</h3>
+                    <div class="form-group">
+                        <label>Tipo (Casa, Trabajo, etc.):</label>
+                        <input type="text" class="terminal-input" id="address-type">
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección completa:</label>
+                        <textarea class="terminal-input" id="address-full"></textarea>
+                    </div>
+                    <button class="htb-button" onclick="saveData('addresses')">GUARDAR</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN DE DATOS GUARDADOS -->
+            <div class="saved-data-section">
+                <div class="header">
+                    <h2>[ MIS DATOS GUARDADOS ]</h2>
+                </div>
+
+                <!-- Correos Guardados -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('emails')">
+                        📧 CORREOS ELECTRÓNICOS
+                    </button>
+                    <div class="saved-data-container" id="saved-emails"></div>
+                </div>
+
+                <!-- Teléfonos Guardados -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('phones')">
+                        📱 TELÉFONOS
+                    </button>
+                    <div class="saved-data-container" id="saved-phones"></div>
+                </div>
+
+                <!-- Redes Sociales Guardadas -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('social')">
+                        🌐 REDES SOCIALES
+                    </button>
+                    <div class="saved-data-container" id="saved-social"></div>
+                </div>
+
+                <!-- Bancos Guardados -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('banking')">
+                        🏦 CUENTAS BANCARIAS
+                    </button>
+                    <div class="saved-data-container" id="saved-banking"></div>
+                </div>
+
+                <!-- Tarjetas Guardadas -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('cards')">
+                        💳 TARJETAS DE CRÉDITO
+                    </button>
+                    <div class="saved-data-container" id="saved-cards"></div>
+                </div>
+
+                <!-- Documentos Guardados -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('documents')">
+                        📄 DOCUMENTOS
+                    </button>
+                    <div class="saved-data-container" id="saved-documents"></div>
+                </div>
+
+                <!-- Nombres Guardados -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('names')">
+                        👤 NOMBRES Y CONTACTOS
+                    </button>
+                    <div class="saved-data-container" id="saved-names"></div>
+                </div>
+
+                <!-- Direcciones Guardadas -->
+                <div class="saved-category">
+                    <button class="htb-button category-btn" onclick="toggleSavedData('addresses')">
+                        📍 DIRECCIONES
+                    </button>
+                    <div class="saved-data-container" id="saved-addresses"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
